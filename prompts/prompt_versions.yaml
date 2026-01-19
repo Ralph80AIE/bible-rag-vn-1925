@@ -1,0 +1,94 @@
+meta:
+  project: bible-rag-vn-1925
+  purpose: prompt_version_management
+  owner: ai-engineering
+  last_updated: 2026-01-01
+
+# ============================================================
+# GLOBAL DEFAULTS
+# ============================================================
+
+defaults:
+  retrieval_interpret: retrieval_interpret_v1
+  rag_answer: rag_answer_v1
+  theological_explain: theological_explain_v1
+  semantic_explain: semantic_explain_v1
+  insufficient_context: insufficient_context_v1
+  query_refinement: query_refinement_v1
+
+# ============================================================
+# PROMPT VERSION REGISTRY
+# ============================================================
+
+prompts:
+
+  retrieval_interpret:
+    active: retrieval_interpret_v1
+    versions:
+      retrieval_interpret_v1:
+        status: active
+        created_at: 2026-01-01
+        author: system
+        change_summary: >
+          Initial version.
+          Normalize Vietnamese theological queries for semantic retrieval.
+        breaking_change: false
+
+  rag_answer:
+    active: rag_answer_v1
+    versions:
+      rag_answer_v1:
+        status: active
+        created_at: 2026-01-01
+        author: system
+        change_summary: >
+          Grounded answer generation using Bible 1925 context only.
+          Strong anti-hallucination guardrails.
+        breaking_change: false
+
+  theological_explain:
+    active: theological_explain_v1
+    versions:
+      theological_explain_v1:
+        status: active
+        created_at: 2026-01-01
+        author: system
+        change_summary: >
+          Theological explanation based strictly on retrieved context.
+          Distinguishes literal vs symbolic meaning.
+        breaking_change: false
+
+  semantic_explain:
+    active: semantic_explain_v1
+    versions:
+      semantic_explain_v1:
+        status: active
+        created_at: 2026-01-01
+        author: system
+        change_summary: >
+          Explain why retrieved chunks are semantically relevant
+          to the user's question.
+        breaking_change: false
+
+  insufficient_context:
+    active: insufficient_context_v1
+    versions:
+      insufficient_context_v1:
+        status: active
+        created_at: 2026-01-01
+        author: system
+        change_summary: >
+          Safe fallback when retrieved context is insufficient.
+          Prevents hallucination.
+        breaking_change: false
+
+  query_refinement:
+    active: query_refinement_v1
+    versions:
+      query_refinement_v1:
+        status: active
+        created_at: 2026-01-01
+        author: system
+        change_summary: >
+          Suggest alternative query phrasings to improve recall.
+        breaking_change: false

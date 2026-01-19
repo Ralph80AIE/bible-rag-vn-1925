@@ -1,0 +1,7 @@
+type: postgres
+
+postgres:
+  host: localhost
+  port: 5432
+  database: bible_db
+  schema: public

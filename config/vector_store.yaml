@@ -1,0 +1,8 @@
+backend: pinecone   # pinecone | pgvector
+
+pinecone:
+  index_name: bible-vn-1925
+  dimension: 768
+
+pgvector:
+  table_name: bible_embeddings
